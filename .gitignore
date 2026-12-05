@@ -1,0 +1,8 @@
+#python cache
+__pycache__/
+
+#macos thingy
+.DS_Store/
+
+#custom enviroment
+.env/
