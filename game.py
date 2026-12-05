@@ -1,4 +1,5 @@
 import interface.table
+import interface.sideMenu
 import pygame, sys
 
 class Game:
@@ -16,6 +17,7 @@ class Game:
         
         #init the table screen
         self.game_table = interface.table.GameTable(screen=self.game_screen)
+        self.side_menu = interface.sideMenu.SideMenu(screen=self.side_menu_screen)
 
     def start_game(self):
         while True:
@@ -24,6 +26,7 @@ class Game:
                     sys.exit()
 
             self.game_table.draw_table()
+            self.side_menu.draw_menu()
             pygame.display.flip()
 
 def main():
