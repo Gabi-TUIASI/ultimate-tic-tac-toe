@@ -10,10 +10,10 @@ PADDING = 50
 
 class GameTable:
     """Draws all the game interface elements"""
-    def __init__(self, screen: pygame.Surface):
+    def __init__(self, screen: pygame.Surface, tableColor):
         self.screen = screen
-        self.square_color = pygame.color.Color(255, 0, 0, 255)
-        self.small_table_color = pygame.color.Color(0, 255, 0)
+        self.square_color = tableColor
+        # self.small_table_color = pygame.color.Color(0, 255, 0)
 
 
 
@@ -21,12 +21,12 @@ class GameTable:
         """Draws the whole game table"""
         self.draw_squares(square_color=self.square_color,
                           screen=self.screen)
-                
-        self.draw_small_table(
-            small_table_color=self.small_table_color,
-            screen=self.screen,
-            x=270,
-            y=0)
+
+        # self.draw_small_table(
+        #     small_table_color=self.small_table_color,
+        #     screen=self.screen,
+        #     x=270,
+        #     y=0)
 
 
 
@@ -40,7 +40,7 @@ class GameTable:
 
 
 
-    def draw_small_table(self, small_table_color, screen, x: int, y: int):
+    def draw_small_table(self, small_table_color, screen, x:int, y:int):
         """Draws the outline of an 3x3 small table based on the top left X and Y coordonates"""
         coordonates = 3*SQUARE_DIM+PADDING
         pygame.draw.lines(
@@ -50,7 +50,6 @@ class GameTable:
             [(x+PADDING,y+PADDING), (x+coordonates, y+PADDING), (x+coordonates, y+coordonates), (x+PADDING,y+coordonates), (x+PADDING,y+PADDING)],
             5
         )
-
 
     def draw_x(self, screen, playerColor, x:int, y:int):
         """Draws the X shape inside a specific squared based on the square's X,Y matrix coordonates (top left)"""
