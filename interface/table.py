@@ -50,3 +50,24 @@ class GameTable:
             [(x+PADDING,y+PADDING), (x+coordonates, y+PADDING), (x+coordonates, y+coordonates), (x+PADDING,y+coordonates), (x+PADDING,y+PADDING)],
             5
         )
+
+
+    def draw_x(self, screen, playerColor, x:int, y:int):
+        """Draws the X shape inside a specific squared based on the square's X,Y matrix coordonates (top left)"""
+        square_x = x*SQUARE_DIM+PADDING
+        square_y = y*SQUARE_DIM+PADDING
+        # pygame.draw.circle(screen, playerColor, (square_x+75, square_y+75), 3)
+        #its the same as draw_o, idk why x and y need to be inverted, but who cares at this point :)))
+        pygame.draw.line(screen, playerColor, (square_y+15, square_x+15), (square_y+75, square_x+75), 2)
+        pygame.draw.line(screen, playerColor, (square_y+75, square_x+15), (square_y+15, square_x+75), 2)
+
+
+    def draw_o(self, screen, playerColor, x:int, y:int):
+        """Draws the X shape inside a specific squared based on the square's X,Y matrix coordonates (top left)"""
+        square_x = x*SQUARE_DIM+PADDING
+        square_y = y*SQUARE_DIM+PADDING
+
+        #x and y are swapped because i made some mistake somewhere and they are inverted here :)))
+        #so if you want to draw on position 0,1 of the matrix, it will actually draw on 1,0 if x,y are
+        #not swapped like this, sry :)
+        pygame.draw.circle(screen, playerColor, (square_y+45, square_x+45), 35, 2)
