@@ -75,20 +75,28 @@ class TestGameEngine(unittest.TestCase):
         self.assertEqual(game.cells[8 * 9 + 8], EMPTY)
         self.assertEqual(clone.cells[8 * 9 + 8], PLAYER_O)
 
-        def test_random_full_games(self):
-            import random
-            for _ in range(50):
-                game = GameEngine()
-                steps = 0
-                while not game.is_terminal():
-                    moves = game.get_legal_moves()
-                    self.assertTrue(len(moves) > 0)
-                    move = random.choice(moves)
-                    self.assertTrue(game.apply_move(move))
-                    steps += 1
-                    self.assertLessEqual(steps, 81)
-                self.assertIn(game.winner, (PLAYER_X, PLAYER_O, DRAW))
+    def test_clone_isolation(self):
+        game = GameEngine()
+        game.apply_move((0, 0))
+        clone = game.clone()
+        clone.apply_move((8, 8))
 
+        self.assertEqual(game.cells[8 * 9 + 8], EMPTY)
+        self.assertEqual(clone.cells[8 * 9 + 8], PLAYER_O)
+
+    def test_random_full_games(self):
+        import random
+        for _ in range(50):
+            game = GameEngine()
+            steps = 0
+            while not game.is_terminal():
+                moves = game.get_legal_moves()
+                self.assertTrue(len(moves) > 0)
+                move = random.choice(moves)
+                self.assertTrue(game.apply_move(move))
+                steps += 1
+                self.assertLessEqual(steps, 81)
+            self.assertIn(game.winner, (PLAYER_X, PLAYER_O, DRAW))
 
 if __name__ == "__main__":
     unittest.main()
