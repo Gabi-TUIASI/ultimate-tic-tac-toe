@@ -2,10 +2,10 @@ import pygame
 
 class SideMenu:
     """Draws the side menu"""
-    def __init__(self, screen: pygame.Surface, playerColor, computerColor):
+    def __init__(self, screen: pygame.Surface, player, computer):
         self.screen = screen
-        self.playerColor = playerColor
-        self.computerColor = computerColor
+        self.playerColor = player.color
+        self.computerColor = computer.color
         self.selectedPlayer = {
             None: ""
         }
