@@ -3,10 +3,11 @@ import random
 from game_engine import GameEngine, DRAW
 
 class MCTSNode:
-    def __init__(self, state: GameEngine, parent=None):
+    def __init__(self, state: GameEngine, parent=None, move=None):
         self.state = state
         self.parent = parent
         self.children = []
+        self.move = move
         self.simulations = 0
         self.wins = 0.0
         self.untried_moves = state.get_legal_moves()
@@ -22,6 +23,8 @@ class MCTS:
     def run(self, rootNode: MCTSNode):
         self.root = rootNode
         if self.root.state.is_terminal():
+            return None
+        if not self.root.children:
             return None
         for i in range(self.num_simulations):
             node = self.select(self.root)
@@ -53,7 +56,7 @@ class MCTS:
         node.untried_moves.pop(0)
         new_state = node.state.clone()
         new_state.apply_move(move,  False) #false because there is no need for move validation
-        new_node = MCTSNode(new_state, parent=node)
+        new_node = MCTSNode(new_state, parent=node, move=move)
         node.children.append(new_node)
         return new_node
 
