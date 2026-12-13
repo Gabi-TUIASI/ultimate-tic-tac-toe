@@ -79,21 +79,21 @@ def is_valid_coords(self, row: int, col: int) -> bool:
 
 
 def coords_to_move(row: int, col: int) -> tuple[int, int]:
-    #Converteste coordonatele globale din 9x9 in board_idx, cell_idx 
+    # Converteste coordonatele globale din 9x9 in board_idx, cell_idx
     board_idx = (row // 3) * 3 + (col // 3)
     cell_idx = (row % 3) * 3 + (col % 3)
     return board_idx, cell_idx
 
 
 def move_to_coords(board_idx: int, cell_idx: int) -> tuple[int, int]:
-    #Converteste board_idx, cell_idx in coordonate globale din 9x9.
+    # Converteste board_idx, cell_idx in coordonate globale din 9x9.
     row = (board_idx // 3) * 3 + (cell_idx // 3)
     col = (board_idx % 3) * 3 + (cell_idx % 3)
     return row, col
 
 
 class GameEngine:
-    #Cum gestionam starea jocului si setari
+    # Cum gestionam starea jocului si setari
 
     def __init__(self, starting_player: int = PLAYER_X):
         self.reset(starting_player)
@@ -122,3 +122,66 @@ class GameEngine:
     def get_board_9x9(self) -> list[list[int]]:
         #Returneaza tabla completa ca matrice 9x9
         return [[self.get_cell(r, c) for c in range(9)] for r in range(9)]
+
+    def clone(self) -> "GameEngine":
+        #Creeaza o copie rapida si independenta a starii pentru simularile MCTS
+        copy = GameEngine.__new__(GameEngine)
+        copy.cells = self.cells[:]
+        copy.macro_board = self.macro_board[:]
+        copy.current_player = self.current_player
+        copy.last_board = self.last_board
+        copy.last_move = self.last_move
+        copy.winner = self.winner
+        return copy
+
+    def apply_move(self, move: tuple[int, int], validate: bool = True) -> bool:
+
+        #Aplica mutarea board_idx, cell_idx validate=True pentru GUI validate=False pentru cateva rollouts rapide in MCTS
+
+        board_idx, cell_idx = move
+        if validate and not self.is_valid_move(board_idx, cell_idx):
+            return False
+
+        player = self.current_player
+        base = board_idx * 9
+        self.cells[base + cell_idx] = player
+        self.last_board = board_idx
+        self.last_move = move_to_coords(board_idx, cell_idx)
+
+        self._update_board_and_game_status(board_idx, player)
+
+        if self.winner == EMPTY:
+            self.current_player = PLAYER_O if player == PLAYER_X else PLAYER_X
+
+        return True
+
+    def make_move_by_coords(self, row: int, col: int) -> bool:
+        #Aplica o mutare direct din coordonatele globale row, col ale GUI
+        if not (0 <= row < 9 and 0 <= col < 9):
+            return False
+        return self.apply_move(coords_to_move(row, col), validate=True)
+
+    def _update_board_and_game_status(self, board_idx: int, player: int) -> None:
+        #Actualizeaza starea mini-tablei curente si a jocului mare
+        base = board_idx * 9
+
+        if self._has_three_in_a_row(self.cells, base, player):
+            self.macro_board[board_idx] = player
+            if self._has_three_in_a_row(self.macro_board, 0, player):
+                self.winner = player
+            elif EMPTY not in self.macro_board:
+                self.winner = DRAW
+        elif EMPTY not in self.cells[base:base + 9]:
+            self.macro_board[board_idx] = DRAW
+            if EMPTY not in self.macro_board:
+                self.winner = DRAW
+
+    @staticmethod
+    def _has_three_in_a_row(grid: list[int], offset: int, player: int) -> bool:
+        for a, b, c in WIN_LINES:
+            if grid[offset + a] == player and grid[offset + b] == player and grid[offset + c] == player:
+                return True
+        return False
+
+    def is_terminal(self) -> bool:
+        return self.winner != EMPTY
