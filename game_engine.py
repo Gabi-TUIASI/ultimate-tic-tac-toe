@@ -1,4 +1,4 @@
-# game_engine.py
+from __future__ import annotations
 
 EMPTY = 0
 PLAYER_X = 1
@@ -24,58 +24,6 @@ ALLOWED_BOARDS = {
     7: (7, 0, 1, 2),
     8: (8, 0, 1, 2, 3, 6),
 }
-
-
-def get_allowed_boards(self) -> list[int]:
-
-    #Returneaza indicii (0..8) mini-tablelor permise: aceeasi tabla sau una
-    #neadiacenta pe 8 directii. Daca toate sunt inchise, acorda mutare libera.
-
-    if self.winner != EMPTY:
-        return []
-
-    if self.last_board is None:
-        return [b for b in range(9) if self.macro_board[b] == EMPTY]
-
-    allowed = [b for b in ALLOWED_BOARDS[self.last_board] if self.macro_board[b] == EMPTY]
-    if allowed:
-        return allowed
-
-    return [b for b in range(9) if self.macro_board[b] == EMPTY]
-
-
-def get_legal_moves(self) -> list[tuple[int, int]]:
-    #Returneaza toate mutarile valide ca lista de tupluri (board_idx, cell_idx)
-    if self.winner != EMPTY:
-        return []
-
-    moves: list[tuple[int, int]] = []
-    cells = self.cells
-    for board_idx in self.get_allowed_boards():
-        base = board_idx * 9
-        for cell_idx in range(9):
-            if cells[base + cell_idx] == EMPTY:
-                moves.append((board_idx, cell_idx))
-    return moves
-
-
-def is_valid_move(self, board_idx: int, cell_idx: int) -> bool:
-    #Verifica daca o mutare board_idx, cell_idx respecta toate regulile
-    if self.winner != EMPTY:
-        return False
-    if not (0 <= board_idx < 9 and 0 <= cell_idx < 9):
-        return False
-    if board_idx not in self.get_allowed_boards():
-        return False
-    return self.cells[board_idx * 9 + cell_idx] == EMPTY
-
-
-def is_valid_coords(self, row: int, col: int) -> bool:
-    """Verifica validitatea unei mutari date prin coordonate globale 9x9."""
-    if not (0 <= row < 9 and 0 <= col < 9):
-        return False
-    board_idx, cell_idx = coords_to_move(row, col)
-    return self.is_valid_move(board_idx, cell_idx)
 
 
 def coords_to_move(row: int, col: int) -> tuple[int, int]:
@@ -110,6 +58,52 @@ class GameEngine:
         self.last_move: tuple[int, int] | None = None
         self.winner: int = EMPTY                    # 0 inseamna in curs, 1=X, 2=0, 3 e remiza
 
+    def get_allowed_boards(self) -> list[int]:
+        #Returneaza indicii (0..8) mini-tablelor permise: aceeasi tabla sau una
+        #neadiacenta pe 8 directii. Daca toate sunt inchise, acorda mutare libera.
+        if self.winner != EMPTY:
+            return []
+
+        if self.last_board is None:
+            return [b for b in range(9) if self.macro_board[b] == EMPTY]
+
+        allowed = [b for b in ALLOWED_BOARDS[self.last_board] if self.macro_board[b] == EMPTY]
+        if allowed:
+            return allowed
+
+        return [b for b in range(9) if self.macro_board[b] == EMPTY]
+
+    def get_legal_moves(self) -> list[tuple[int, int]]:
+        #Returneaza toate mutarile valide ca lista de tupluri (board_idx, cell_idx)
+        if self.winner != EMPTY:
+            return []
+
+        moves: list[tuple[int, int]] = []
+        cells = self.cells
+        for board_idx in self.get_allowed_boards():
+            base = board_idx * 9
+            for cell_idx in range(9):
+                if cells[base + cell_idx] == EMPTY:
+                    moves.append((board_idx, cell_idx))
+        return moves
+
+    def is_valid_move(self, board_idx: int, cell_idx: int) -> bool:
+        #Verifica daca o mutare board_idx, cell_idx respecta toate regulile
+        if self.winner != EMPTY:
+            return False
+        if not (0 <= board_idx < 9 and 0 <= cell_idx < 9):
+            return False
+        if board_idx not in self.get_allowed_boards():
+            return False
+        return self.cells[board_idx * 9 + cell_idx] == EMPTY
+
+    def is_valid_coords(self, row: int, col: int) -> bool:
+        """Verifica validitatea unei mutari date prin coordonate globale 9x9."""
+        if not (0 <= row < 9 and 0 <= col < 9):
+            return False
+        board_idx, cell_idx = coords_to_move(row, col)
+        return self.is_valid_move(board_idx, cell_idx)
+
     def get_cell(self, row: int, col: int) -> int:
         #Returneaza valoarea (0, 1, 2) din celula row, col a tablei 9x9
         board_idx, cell_idx = coords_to_move(row, col)
@@ -135,9 +129,7 @@ class GameEngine:
         return copy
 
     def apply_move(self, move: tuple[int, int], validate: bool = True) -> bool:
-
         #Aplica mutarea board_idx, cell_idx validate=True pentru GUI validate=False pentru cateva rollouts rapide in MCTS
-
         board_idx, cell_idx = move
         if validate and not self.is_valid_move(board_idx, cell_idx):
             return False
