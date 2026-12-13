@@ -56,8 +56,9 @@ class GameTable:
         square_x = x*SQUARE_DIM+PADDING
         square_y = y*SQUARE_DIM+PADDING
         # pygame.draw.circle(screen, playerColor, (square_x+75, square_y+75), 3)
-        pygame.draw.line(screen, playerColor, (square_x+15, square_y+15), (square_x+75, square_y+75), 2)
-        pygame.draw.line(screen, playerColor, (square_x+75, square_y+15), (square_x+15, square_y+75), 2)
+        #its the same as draw_o, idk why x and y need to be inverted, but who cares at this point :)))
+        pygame.draw.line(screen, playerColor, (square_y+15, square_x+15), (square_y+75, square_x+75), 2)
+        pygame.draw.line(screen, playerColor, (square_y+75, square_x+15), (square_y+15, square_x+75), 2)
 
 
     def draw_o(self, screen, playerColor, x:int, y:int):
