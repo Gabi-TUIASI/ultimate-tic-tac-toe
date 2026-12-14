@@ -70,3 +70,19 @@ class GameTable:
         #so if you want to draw on position 0,1 of the matrix, it will actually draw on 1,0 if x,y are
         #not swapped like this, sry :)
         pygame.draw.circle(screen, playerColor, (square_y+45, square_x+45), 35, 2)
+
+
+    def draw_game_state(self, game_engine, player, computer):
+        """Draws all the X and O shapes currently on the table, each in the color of the one who placed it"""
+        for row in range(9):
+            for col in range(9):
+                cell = game_engine.get_cell(row, col)
+
+                if cell == PLAYER_X:
+                    #the color depends on who has the X, the player or the computer
+                    color = player.color if player.symbol == PLAYER_X else computer.color
+                    self.draw_x(self.screen, color, row, col)
+
+                elif cell == PLAYER_O:
+                    color = player.color if player.symbol == PLAYER_O else computer.color
+                    self.draw_o(self.screen, color, row, col)
