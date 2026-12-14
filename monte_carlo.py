@@ -24,8 +24,6 @@ class MCTS:
         self.root = rootNode
         if self.root.state.is_terminal():
             return None
-        if not self.root.children:
-            return None
         for i in range(self.num_simulations):
             node = self.select(self.root)
             node = self.expand(node)
