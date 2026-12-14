@@ -1,4 +1,5 @@
 import pygame
+from game_engine import PLAYER_X, PLAYER_O
 
 #dimensions table specific
 SQUARE_DIM = 90
