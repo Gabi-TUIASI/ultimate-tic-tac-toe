@@ -148,3 +148,9 @@ class SideMenu:
 
         screen.blit(playerScore, (5, 250))
         screen.blit(computerScore, (5, 275))
+
+
+    def draw_status(self, screen):
+        """Draws the message about what is happening in the game"""
+        label = self.label_font.render(self.status, 1, (255, 255, 255))
+        screen.blit(label, (5, 325))
