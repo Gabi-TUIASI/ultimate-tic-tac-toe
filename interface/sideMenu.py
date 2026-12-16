@@ -136,3 +136,13 @@ class SideMenu:
     def get_simulation_input_value(self):
         """Returns the text value inside the simulation input rect"""
         return self.user_text
+
+
+
+    def draw_score(self, screen):
+        """Draws how many games each one has won"""
+        playerScore = self.label_font.render(f"Player: {self.player.games_won}", 1, self.playerColor)
+        computerScore = self.label_font.render(f"Computer: {self.computer.games_won}", 1, self.computerColor)
+
+        screen.blit(playerScore, (5, 250))
+        screen.blit(computerScore, (5, 275))
