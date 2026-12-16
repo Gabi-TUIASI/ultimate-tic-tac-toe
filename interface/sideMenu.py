@@ -4,6 +4,8 @@ class SideMenu:
     """Draws the side menu"""
     def __init__(self, screen: pygame.Surface, player, computer):
         self.screen = screen
+        self.player = player
+        self.computer = computer
         self.playerColor = player.color
         self.computerColor = computer.color
         self.selectedPlayer = {
@@ -13,6 +15,7 @@ class SideMenu:
         self.computer_selected = False
         self.simulation_input_selected = False
         self.user_text = ""
+        self.label_font = pygame.font.SysFont("monospace", 15)
 
     def draw_menu(self):
         """Draws the whole side menu"""
@@ -20,6 +23,7 @@ class SideMenu:
         self.draw_select_starting_player(self.screen)
         self.draw_simulations_label(self.screen)
         self.draw_simulation_input_rect(self.screen)
+        self.draw_score(self.screen)
 
     def draw_players_labels(self, screen, playerColor, computerColor):
         """Draws the player and computer labels"""
