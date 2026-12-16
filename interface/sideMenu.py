@@ -43,6 +43,13 @@ class SideMenu:
         if x >= 1095 and pygame.mouse.get_pressed()[0] and x <= 1175 and y >= 48 and y <= 65:
             self.toggle_draw_computer_selection(screen)
 
+        #the screen is cleared every frame, so the outline needs to be redrawn every time
+        if self.player_selected:
+            self.draw_player_select(screen)
+        elif self.computer_selected:
+            self.draw_computer_select(screen)
+
+
     
 
     def toggle_draw_player_selection(self, screen):
