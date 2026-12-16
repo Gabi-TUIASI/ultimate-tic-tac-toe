@@ -87,3 +87,18 @@ class GameTable:
                 elif cell == PLAYER_O:
                     color = player.color if player.symbol == PLAYER_O else computer.color
                     self.draw_o(self.screen, color, row, col)
+
+        self.draw_won_tables(game_engine, player, computer)
+
+
+    def draw_won_tables(self, game_engine, player, computer):
+        """Draws the outline of every small table that has been won, in the color of the one who won it"""
+        for row in range(3):
+            for col in range(3):
+                #the small tables are numbered from 0 to 8, left to right and top to bottom
+                status = game_engine.get_mini_board_status(row*3+col)
+
+                if status == PLAYER_X or status == PLAYER_O:
+                    #same as above, the color depends on who has the symbol, the player or the computer
+                    color = player.color if player.symbol == status else computer.color
+                    self.draw_small_table(color, self.screen, col*SMALL_TABLE_DIM, row*SMALL_TABLE_DIM)
