@@ -70,9 +70,6 @@ class Game:
         self.game_started = True
         self.game_over = False
 
-        if not human_starts:
-            self.computer_move()
-
     def human_move(self, pos):
         if not self.game_started or self.game_over:
             return
@@ -102,8 +99,6 @@ class Game:
                 self.game_engine.clone()
             )
 
-            self.computer_move()
-
     def computer_move(self):
         if self.game_engine.is_terminal():
             self.finish_game()
@@ -126,10 +121,10 @@ class Game:
         self.game_over = True
 
         if self.game_engine.winner == self.human_symbol:
-            self.player.add_game()
+            self.player.add_game
 
         elif self.game_engine.winner == self.computer_symbol:
-            self.computer.add_game()
+            self.computer.add_game
 
         print("Draw!" if self.game_engine.winner == DRAW
             else "Human won!" if self.game_engine.winner == self.human_symbol
@@ -141,6 +136,9 @@ class Game:
         font = pygame.font.Font(None, 32)
 
         while True:
+            #clear the old frame, otherwise the pieces from the last game stay on the screen
+            self.screen.fill((0, 0, 0))
+
             #because i need to redraw the game every frame
             self.game_table.draw_table()
             if self.game_started:
@@ -148,7 +146,13 @@ class Game:
             self.side_menu.draw_menu()
             #render text
             self.side_menu.draw_simulation_input(self.side_menu_screen, self.side_menu.user_text, font)
-            
+
+            pygame.display.flip()
+
+            #the computer moves only after the flip, so the human's move is already visible while it thinks
+            if self.game_started and not self.game_over and self.game_engine.current_player == self.computer_symbol:
+                self.computer_move()
+
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     sys.exit()
@@ -167,13 +171,18 @@ class Game:
                     if event.key == pygame.K_BACKSPACE:
                         self.side_menu.user_text = self.side_menu.user_text[:-1]
                     elif event.key == pygame.K_RETURN:
-                        num_simulations = int(self.side_menu.get_simulation_input_value())
-                        human_starts = not self.side_menu.computer_selected
-                        self.initialize_game(num_simulations, human_starts)
+                        try:
+                            num_simulations = int(self.side_menu.get_simulation_input_value())
+                            #0 or less would crash the MCTS, because it would have no move to choose from
+                            if num_simulations <= 0:
+                                raise ValueError
+                        except ValueError:
+                            print("The number of simulations must be a whole number greater than 0")
+                        else:
+                            human_starts = not self.side_menu.computer_selected
+                            self.initialize_game(num_simulations, human_starts)
                     else:
                         self.side_menu.user_text += event.unicode
-
-            pygame.display.flip()
 
 def main():
     game = Game()
