@@ -17,6 +17,7 @@ class SideMenu:
         self.user_text = ""
         self.status = ""
         self.label_font = pygame.font.SysFont("monospace", 15)
+        self.start_rect = pygame.Rect(5, 190, 150, 30)
 
     def draw_menu(self):
         """Draws the whole side menu"""
@@ -26,6 +27,7 @@ class SideMenu:
         self.draw_simulation_input_rect(self.screen)
         self.draw_score(self.screen)
         self.draw_status(self.screen)
+        self.draw_start_button(self.screen)
 
     def draw_players_labels(self, screen, playerColor, computerColor):
         """Draws the player and computer labels"""
@@ -158,3 +160,10 @@ class SideMenu:
         """Draws the message about what is happening in the game"""
         label = self.label_font.render(self.status, 1, (255, 255, 255))
         screen.blit(label, (5, 325))
+
+
+    def draw_start_button(self, screen):
+        """Draws the button which starts a new game"""
+        pygame.draw.rect(screen, (255, 255, 255), self.start_rect, 1)
+        label = self.label_font.render("Start", 1, (255, 255, 255))
+        screen.blit(label, label.get_rect(center=self.start_rect.center))

@@ -134,6 +134,21 @@ class Game:
             else "Human won!" if self.game_engine.winner == self.human_symbol
             else "Computer won!")
 
+
+    def start_new_game(self):
+        """Reads the number of simulations from the menu and starts a new game"""
+        try:
+            num_simulations = int(self.side_menu.get_simulation_input_value())
+            #0 or less would crash the MCTS, because it would have no move to choose from
+            if num_simulations <= 0:
+                raise ValueError
+        except ValueError:
+            self.side_menu.status = "Enter a number greater than 0"
+        else:
+            human_starts = not self.side_menu.computer_selected
+            self.initialize_game(num_simulations, human_starts)
+
+
     def start_game(self):
         simulation_rect = self.side_menu.get_simulation_input_rect()
         active=False
@@ -166,6 +181,12 @@ class Game:
                     input_rect_on_screen = simulation_rect.move(self.side_menu_rect.topleft)
                     active = input_rect_on_screen.collidepoint(event.pos)
 
+
+                    #check if the button is clieckd
+                    start_rect_on_screen = self.side_menu.start_rect.move(self.side_menu_rect.topleft)
+                    if start_rect_on_screen.collidepoint(event.pos):
+                        self.start_new_game()
+
                     #check if the click is inside the table
                     if self.game_started:
                         if self.game_rect.collidepoint(event.pos):
@@ -175,16 +196,7 @@ class Game:
                     if event.key == pygame.K_BACKSPACE:
                         self.side_menu.user_text = self.side_menu.user_text[:-1]
                     elif event.key == pygame.K_RETURN:
-                        try:
-                            num_simulations = int(self.side_menu.get_simulation_input_value())
-                            #0 or less would crash the MCTS, because it would have no move to choose from
-                            if num_simulations <= 0:
-                                raise ValueError
-                        except ValueError:
-                            print("The number of simulations must be a whole number greater than 0")
-                        else:
-                            human_starts = not self.side_menu.computer_selected
-                            self.initialize_game(num_simulations, human_starts)
+                        self.start_new_game()
                     else:
                         self.side_menu.user_text += event.unicode
 
