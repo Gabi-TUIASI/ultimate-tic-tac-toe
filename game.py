@@ -69,6 +69,7 @@ class Game:
 
         self.game_started = True
         self.game_over = False
+        self.side_menu.status = "Your turn" if human_starts else "Computer is thinking..."
 
     def human_move(self, pos):
         if not self.game_started or self.game_over:
@@ -98,6 +99,7 @@ class Game:
             self.root = MCTSNode(
                 self.game_engine.clone()
             )
+            self.side_menu.status = "Computer is thinking..."
 
     def computer_move(self):
         if self.game_engine.is_terminal():
@@ -116,6 +118,8 @@ class Game:
 
         if self.game_engine.is_terminal():
             self.finish_game()
+        else:
+            self.side_menu.status = "Your turn"
 
     def finish_game(self):
         self.game_over = True
@@ -126,7 +130,7 @@ class Game:
         elif self.game_engine.winner == self.computer_symbol:
             self.computer.add_game
 
-        print("Draw!" if self.game_engine.winner == DRAW
+        self.side_menu.status = ("Draw!" if self.game_engine.winner == DRAW
             else "Human won!" if self.game_engine.winner == self.human_symbol
             else "Computer won!")
 

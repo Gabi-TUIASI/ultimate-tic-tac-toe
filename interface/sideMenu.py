@@ -15,6 +15,7 @@ class SideMenu:
         self.computer_selected = False
         self.simulation_input_selected = False
         self.user_text = ""
+        self.status = ""
         self.label_font = pygame.font.SysFont("monospace", 15)
 
     def draw_menu(self):
@@ -24,6 +25,7 @@ class SideMenu:
         self.draw_simulations_label(self.screen)
         self.draw_simulation_input_rect(self.screen)
         self.draw_score(self.screen)
+        self.draw_status(self.screen)
 
     def draw_players_labels(self, screen, playerColor, computerColor):
         """Draws the player and computer labels"""
